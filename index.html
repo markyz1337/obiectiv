@@ -147,6 +147,11 @@ input[type="date"]{color-scheme:dark;}
 .goal-result-card:active{background:rgba(79,142,247,0.1);transform:scale(0.99);}
 .goal-result-hint{font-size:9.5px;color:var(--blue-l);margin-top:8px;text-align:right;font-weight:700;}
 
+.goal-res-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
+.goal-res-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--dim);}
+.goal-res-dur{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;color:var(--blue-l);background:rgba(79,142,247,0.12);border-radius:50px;padding:3px 10px;}
+.goal-res-date{font-family:'Space Mono',monospace;font-size:20px;font-weight:800;background:linear-gradient(135deg,#fff,#f5c842);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.goal-res-meta{font-size:10.5px;color:var(--muted);margin-top:6px;font-family:'Space Mono',monospace;}
 
 
 .wallet-row{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.045);}
@@ -1459,10 +1464,10 @@ const onClickZone=`onclick="catTap('${c.id}')"`;
     const sortedSubs=sortSubsAsc(subs);
     const subRows=sortedSubs.map(s=>{
       const editHtml=isUnlocked?`<button class="fbtn fbtn-ghost fbtn-icon fbtn-sm row-more" onclick="openRowMenu('${c.id}','${s.id}')">⋯</button>`:'';
-      return`<div class="sub-row${(catOff||!isOn(s))?' is-off':''}" onclick="subTap('${c.id}','${s.id}')"><span class="sub-lbl">${esc(s.label)}${payTag(s.pay_date?s:c,c.tip)}</span><span class="sub-val rt-clickable" style="cursor:pointer;padding:4px 6px;" onclick="event.stopPropagation();openSubCalc('${c.id}','${s.id}')">${fmt(s.amount)}</span>${editHtml?`<div class="row-actions" onclick="event.stopPropagation()">${editHtml}</div>`:''}</div>`;
+      return`<div class="sub-row${(catOff||!isOn(s))?' is-off':''}" onclick="subTap('${c.id}','${s.id}')"><span class="sub-lbl">${esc(s.label)}</span><span class="sub-val rt-clickable" style="cursor:pointer;padding:${datePad(s.pay_date?s:c)} 6px;text-align:right;line-height:1.1;" onclick="event.stopPropagation();openSubCalc('${c.id}','${s.id}')">${fmt(s.amount)}${payTag(s.pay_date?s:c,c.tip)}</span>${editHtml?`<div class="row-actions" onclick="event.stopPropagation()">${editHtml}</div>`:''}</div>`;
     }).join('');
     const rowActions=isUnlocked?`<div class="row-actions"><button class="fbtn fbtn-ghost fbtn-icon fbtn-sm row-more" onclick="openRowMenu('${c.id}')">⋯</button></div>`:'';
-    return`<div class="cat-item${catOff?' is-off':''}"><div class="cat-row"><div class="${zoneClass}" ${onClickZone}><span class="cat-lbl">${arrowHtml} ${esc(c.label)}${payTag(c,c.tip)}</span></div><span class="cat-val rt-clickable" style="cursor:pointer;padding:4px 6px;" onclick="event.stopPropagation();openCatCalc('${c.id}')">${fmt(total)}</span>${rowActions}</div><div class="subcats${isOpen?' open':''}">${subRows}</div></div>`;
+    return`<div class="cat-item${catOff?' is-off':''}"><div class="cat-row"><div class="${zoneClass}" ${onClickZone}><span class="cat-lbl">${arrowHtml} ${esc(c.label)}</span></div><span class="cat-val rt-clickable" style="cursor:pointer;padding:${datePad(c)} 6px;text-align:right;line-height:1.1;" onclick="event.stopPropagation();openCatCalc('${c.id}')">${fmt(total)}${payTag(c,c.tip)}</span>${rowActions}</div><div class="subcats${isOpen?' open':''}">${subRows}</div></div>`;
   };
   annualEl.innerHTML=annuals.length?annuals.map(mapper).join(''):'<div class="empty-msg">Nicio cheltuială anuală.</div>';
   monthlyEl.innerHTML=monthlies.length?monthlies.map(mapper).join(''):'<div class="empty-msg">Nicio cheltuială lunară.</div>';
@@ -1834,6 +1839,16 @@ async function saveGoal(){
   recalcGoal();toast('✅ Obiectiv salvat');
 }
 
+
+function fmtDur(months){
+  const t=Math.ceil(months);
+  const y=Math.floor(t/12),m=t%12;
+  const p=[];
+  if(y)p.push(y+(y===1?' an':' ani'));
+  if(m)p.push(m+(m===1?' lună':' luni'));
+  return p.join(' și ')||'sub o lună';
+}
+
 function monthsToYearsMonths(months){
   const totalMonths=Math.ceil(months);
   return{y:Math.floor(totalMonths/12),m:totalMonths%12};
@@ -1867,8 +1882,9 @@ function payTag(item,tip){
   const p=parsePayDate(item.pay_date);if(!p)return'';
   const MN=['ian','feb','mar','apr','mai','iun','iul','aug','sep','oct','noi','dec'];
   const txt=tip==='annual'?`${p.d} ${MN[p.m]}`:`ziua ${p.d}`;
-  return` <span style="font-size:9.5px;color:var(--blue-l);font-family:'Space Mono',monospace;font-weight:400;">📅 ${txt}</span>`;
+  return`<span style="display:block;text-align:right;font-size:8.5px;line-height:1;margin-top:2px;color:var(--blue-l);font-family:'Space Mono',monospace;font-weight:400;">${txt} <span style="font-size:7px;line-height:1;">🗓️</span></span>`;
 }
+function datePad(item){return parsePayDate(item.pay_date)?'0':'4px';}
 // Lista plată a cheltuielilor active (subcategoriile înlocuiesc categoria-mamă, ca în catTotal)
 function expenseLeaves(cats){
   const out=[];
@@ -2194,15 +2210,14 @@ async function recalcGoal(){
     if(!sim){
       return`<div class="calc-step"><div class="calc-step-lbl">${label}</div><div class="calc-step-formula" style="color:var(--red);">Nu se poate atinge — veniturile nu acoperă cheltuielile</div></div>`;
     }
-    const my=monthsToYearsMonths(sim.months);
     return`<div class="calc-step goal-result-card" onclick="openGoalDetail('${variantKey}')">
-      <div class="calc-step-lbl">${label}</div>
-      <div class="calc-step-formula">${n(remaining)} de strâns · venit ${n(income)}/lună − plățile reale la datele lor</div>
-      <div class="calc-step-formula">≈ <span class="num">${sim.months.toFixed(1)} luni</span> (${my.y} ani și ${my.m} luni)</div>
-      <div class="calc-step-formula">📅 Estimat: <span class="num">${fmtDate(sim.date)}</span></div>
-      <div class="goal-result-hint">Atinge pentru detalii →</div>
+      <div class="goal-res-top"><span class="goal-res-lbl">${label}</span><span class="goal-res-dur">${fmtDur(sim.months)}</span></div>
+      <div class="goal-res-date">${fmtDate(sim.date)}</div>
+      <div class="goal-res-meta">${fmt(remaining)} de strâns · venit ${fmt(income)}/lună</div>
+      <div class="goal-result-hint">Detalii →</div>
     </div>`;
   }
+    
 
   let html='';
   if(showTfr)html+=block('Cu TFR',monthlyTfr,'tfr');
@@ -2270,8 +2285,7 @@ function openGoalDetail(variant){
   if(!sim){
     steps.push({lbl:'7. Rezultat',f:`<span style="color:var(--red);">Nu se poate atinge — veniturile nu acoperă cheltuielile</span>`});
   }else{
-    const my=monthsToYearsMonths(sim.months);
-    steps.push({lbl:'7. Număr de luni necesare',f:`Simulare lună cu lună: <span class="num">${sim.months.toFixed(1)} luni</span> (≈ ${my.y} ani și ${my.m} luni)`});
+    steps.push({lbl:'7. Număr de luni necesare',f:`Simulare lună cu lună: <span class="num">${sim.months.toFixed(1)} luni</span> (≈ ${fmtDur(sim.months)})`});
     steps.push({lbl:'8. Data estimată',f:`${fmtDate(d.startDate)} → <span class="num">${fmtDate(sim.date)}</span>`});
   }
 
@@ -2282,7 +2296,11 @@ function openGoalDetail(variant){
   const undatedMonthly=undated.reduce((t,x)=>t+(x.tip==='annual'?x.amount/12:x.amount),0);
   steps.push({lbl:'✅ Se calculează pe dată',f:`${datedN} cheltuieli cu dată — se scad exact în ziua și luna lor, o singură dată în fereastra în care cad.`});
   steps.push({lbl:'➗ Se calculează uniform (fără dată)',f:undated.length
-    ?`${n(undatedMonthly)} / lună în total, scăzută în fiecare lună:<br>`+undated.map(x=>`• ${esc(x.label)}: ${x.tip==='annual'?fmt(x.amount)+' ÷ 12 = '+fmt(x.amount/12):fmt(x.amount)}`).join('<br>')
+    ?`<div style="margin-bottom:6px;">${n(undatedMonthly)} / lună în total, scăzută în fiecare lună:</div>`+undated.map(x=>{
+      const mo=x.tip==='annual'?x.amount/12:x.amount;
+      const hint=x.tip==='annual'?`<span style="color:var(--dim);font-size:10px;"> · ${fmt(x.amount)}/an</span>`:'';
+      return`<div style="display:flex;justify-content:space-between;gap:8px;padding:3px 0;line-height:1.4;font-size:11.5px;"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(x.label)}${hint}</span><span class="num" style="white-space:nowrap;">${fmt(mo)}</span></div>`;
+    }).join('')
     :'Nimic — toate cheltuielile au dată.'});
   steps.push({lbl:'🚫 NU se calculează',f:'• Cheltuielile dezactivate (🚫)<br>• Bonurile de masă (nu intră în venit)<br>• Plățile dinaintea datei de start<br>• Creșterea prețurilor sau a salariului în timp'});
 
