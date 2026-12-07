@@ -1028,7 +1028,7 @@ async function saveGoal(){
   recalcGoal();toast('✅ Obiectiv salvat');
 }
 function fmtDur(months){
-  const t=Math.round(months),y=Math.floor(t/12),m=t%12,p=[];
+  const t=Math.ceil(months),y=Math.floor(t/12),m=t%12,p=[];
   if(y)p.push(y+(y===1?' an':' ani'));if(m)p.push(m+(m===1?' lună':' luni'));
   return p.join(' și ')||'sub o lună';
 }
