@@ -239,6 +239,7 @@ body.fin-unlocked .fin-sensitive-inline{display:inline-flex !important;}
 .ftoast.show{transform:translateX(-50%) translateY(0);opacity:1;}
 .ftoast.ok{border-color:rgba(62,207,142,0.3);color:var(--green);}
 .ftoast.err{border-color:rgba(252,99,99,0.3);color:var(--red);}
+input[type="date"]{background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.09);border-radius:14px;color:var(--txt);font-family:'Syne',sans-serif;font-size:14px;font-weight:500;padding:11px 14px;width:100%;min-height:46px;outline:none;-webkit-appearance:none;color-scheme:dark;}
 </style>
 </head>
 <body>
@@ -339,6 +340,18 @@ body.fin-unlocked .fin-sensitive-inline{display:inline-flex !important;}
             </div>
 
 
+          </div>
+          <div class="total-row">
+            <div class="total-mini-card" style="flex-direction:column;align-items:stretch;gap:6px;">
+              <div class="rt-clickable" style="display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;padding:6px 0;" onclick="openYearDetail('left')">
+                <div class="total-mini-lbl" id="year-left-lbl">Rămas de plătit</div>
+                <div class="total-mini-val" id="year-left">0 €</div>
+              </div>
+              <div class="rt-clickable" style="display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;padding:6px 0;" onclick="openYearDetail('paid')">
+                <div class="total-mini-lbl">Plătit deja</div>
+                <div class="total-mini-val" id="year-paid" style="color:var(--green);">0 €</div>
+              </div>
+            </div>
           </div>
            <div class="sum-grid">
             <div class="sum-block">
@@ -585,6 +598,7 @@ body.fin-unlocked .fin-sensitive-inline{display:inline-flex !important;}
         <div><div class="field-label">Tip</div><select id="cat-type"><option value="monthly">Lunară 🗓</option><option value="annual">Anuală 📅</option></select></div>
       </div>
     </div>
+    <div class="fmodal-fields" style="margin-top:13px;"><div><div class="field-label">Data plății (lunar: contează ziua · anual: ziua și luna)</div><div style="display:flex;gap:8px;align-items:center;"><input type="date" id="cat-date"><button type="button" class="fbtn fbtn-danger fbtn-icon" style="flex-shrink:0;height:46px;width:46px;" onclick="document.getElementById('cat-date').value=''" aria-label="Șterge data">✕</button></div></div></div>
     <div class="fmodal-actions"><button class="fbtn fbtn-ghost" onclick="closeModal('mo-cat')">Anulează</button><button class="fbtn fbtn-blue" onclick="saveCat()">Adaugă</button></div>
   </div>
 </div>
@@ -601,6 +615,7 @@ body.fin-unlocked .fin-sensitive-inline{display:inline-flex !important;}
         <div><div class="field-label">Tip</div><select id="ec-type"><option value="monthly">Lunară 🗓</option><option value="annual">Anuală 📅</option></select></div>
       </div>
     </div>
+    <div class="fmodal-fields" style="margin-top:13px;"><div><div class="field-label">Data plății (lunar: contează ziua · anual: ziua și luna)</div><div style="display:flex;gap:8px;align-items:center;"><input type="date" id="ec-date"><button type="button" class="fbtn fbtn-danger fbtn-icon" style="flex-shrink:0;height:46px;width:46px;" onclick="document.getElementById('ec-date').value=''" aria-label="Șterge data">✕</button></div></div></div>
     <div class="fmodal-actions"><button class="fbtn fbtn-ghost" onclick="closeModal('mo-edit-cat')">Anulează</button><button class="fbtn fbtn-blue" onclick="updateCat()">Salvează</button></div>
   </div>
 </div>
@@ -614,6 +629,7 @@ body.fin-unlocked .fin-sensitive-inline{display:inline-flex !important;}
       <div><div class="field-label">Nume</div><input type="text" id="sub-label" placeholder="ex: 📶 SIM 1"></div>
       <div><div class="field-label">Sumă</div><div class="input-with-badge"><input type="number" id="sub-amount" placeholder="ex: 15" inputmode="decimal" step="0.01"><span class="input-curr-badge">€</span></div></div>
     </div>
+    <div class="fmodal-fields" style="margin-top:13px;"><div><div class="field-label">Data plății (lunar: contează ziua · anual: ziua și luna)</div><div style="display:flex;gap:8px;align-items:center;"><input type="date" id="sub-date"><button type="button" class="fbtn fbtn-danger fbtn-icon" style="flex-shrink:0;height:46px;width:46px;" onclick="document.getElementById('sub-date').value=''" aria-label="Șterge data">✕</button></div></div></div>
     <div class="fmodal-actions"><button class="fbtn fbtn-ghost" onclick="closeModal('mo-subcat')">Anulează</button><button class="fbtn fbtn-blue" onclick="saveSubcat()">Adaugă</button></div>
   </div>
 </div>
@@ -627,6 +643,7 @@ body.fin-unlocked .fin-sensitive-inline{display:inline-flex !important;}
       <div><div class="field-label">Nume</div><input type="text" id="es-label"></div>
       <div><div class="field-label">Sumă</div><div class="input-with-badge"><input type="number" id="es-amount" inputmode="decimal" step="0.01"><span class="input-curr-badge">€</span></div></div>
     </div>
+    <div class="fmodal-fields" style="margin-top:13px;"><div><div class="field-label">Data plății (lunar: contează ziua · anual: ziua și luna)</div><div style="display:flex;gap:8px;align-items:center;"><input type="date" id="es-date"><button type="button" class="fbtn fbtn-danger fbtn-icon" style="flex-shrink:0;height:46px;width:46px;" onclick="document.getElementById('es-date').value=''" aria-label="Șterge data">✕</button></div></div></div>
     <div class="fmodal-actions"><button class="fbtn fbtn-ghost" onclick="closeModal('mo-edit-subcat')">Anulează</button><button class="fbtn fbtn-blue" onclick="updateSubcat()">Salvează</button></div>
   </div>
 </div>
@@ -711,7 +728,8 @@ body.fin-unlocked .fin-sensitive-inline{display:inline-flex !important;}
 //  PIN GATE
 // ══════════════════════════════════════════════
 const APP_PIN='4579';
-const PIN_SESSION_KEY='simItalia_pinOk';
+const PIN_SESSION_KEY='simItalia_pinUntil';
+const PIN_REMEMBER_MS=30*24*60*60*1000;
 
 function unlockApp(){
   document.getElementById('pin-gate').style.display='none';
@@ -722,7 +740,7 @@ function checkPin(){
   const val=document.getElementById('pin-input').value.trim();
   const errEl=document.getElementById('pin-error');
   if(val===APP_PIN){
-    sessionStorage.setItem(PIN_SESSION_KEY,'1');
+    try{localStorage.setItem(PIN_SESSION_KEY,String(Date.now()+PIN_REMEMBER_MS));}catch(e){}
     errEl.textContent='';
     unlockApp();
   }else{
@@ -734,7 +752,14 @@ function checkPin(){
 document.getElementById('pin-submit').addEventListener('click',checkPin);
 document.getElementById('pin-input').addEventListener('keydown',e=>{if(e.key==='Enter')checkPin();});
 
-if(sessionStorage.getItem(PIN_SESSION_KEY)==='1'){
+function pinStillValid(){
+  try{
+    const until=parseInt(localStorage.getItem(PIN_SESSION_KEY),10);
+    return !isNaN(until)&&Date.now()<until;
+  }catch(e){return false;}
+}
+
+if(pinStillValid()){
   unlockApp();
 }else{
   document.getElementById('pin-input').focus();
@@ -804,7 +829,7 @@ function toast(msg,type='ok'){const el=document.getElementById('toast');el.textC
 function openModal(id){document.getElementById(id).classList.add('open');}
 function closeModal(id){
   const el=document.getElementById(id);el.classList.remove('open');
-  el.querySelectorAll('input[type="text"],input[type="number"]').forEach(i=>{i.value='';});
+  el.querySelectorAll('input[type="text"],input[type="number"],input[type="date"]').forEach(i=>{i.value='';});
   el.querySelectorAll('input[type="checkbox"]').forEach(i=>{i.checked=false;});
   const hint=el.querySelector('#ew-net-hint');if(hint)hint.style.display='none';
 }
@@ -892,15 +917,15 @@ async function createScenario(){
 
 async function copyScenarioData(fromId,toId){
   const w=await sb.get(TBL_WALLET,`select=*&scenario_id=eq.${fromId}`);
-  for(const item of w){await sb.post(TBL_WALLET,{scenario_id:toId,label:item.label,amount:item.amount});}
+  for(const item of w){await sb.post(TBL_WALLET,{scenario_id:toId,label:item.label,amount:item.amount,is_tfr:item.is_tfr||false,raw_amount:item.raw_amount??null});}
 
   const exp=await sb.get(TBL_EXP,`select=*&scenario_id=eq.${fromId}`);
   const cats=exp.filter(e=>!e.parent_id);
   const subs=exp.filter(e=>e.parent_id);
   for(const c of cats){
-    const[newCat]=await sb.post(TBL_EXP,{scenario_id:toId,label:c.label,amount:c.amount,tip:c.tip,active:c.active!==false,parent_id:null});
+    const[newCat]=await sb.post(TBL_EXP,{scenario_id:toId,label:c.label,amount:c.amount,tip:c.tip,active:c.active!==false,parent_id:null,pay_date:c.pay_date||null});
     const childSubs=subs.filter(s=>String(s.parent_id)===String(c.id));
-    for(const s of childSubs){await sb.post(TBL_EXP,{scenario_id:toId,label:s.label,amount:s.amount,tip:s.tip,active:s.active!==false,parent_id:newCat.id});}
+    for(const s of childSubs){await sb.post(TBL_EXP,{scenario_id:toId,label:s.label,amount:s.amount,tip:s.tip,active:s.active!==false,parent_id:newCat.id,pay_date:s.pay_date||null});}
   }
 
   const sal=await sb.get(TBL_SALARY,`select=*&scenario_id=eq.${fromId}&limit=1`);
@@ -1172,13 +1197,13 @@ async function saveCat(){
   const label=document.getElementById('cat-label').value.trim();if(!label)return;
   const amount=parseFloat(document.getElementById('cat-amount').value)||0;
   const tip=document.getElementById('cat-type').value;
-  try{const[row]=await sb.post(TBL_EXP,{scenario_id:currentScenario.id,label,amount,tip,parent_id:null});categories.push({...row,subcats:[]});}
+  try{const[row]=await sb.post(TBL_EXP,{scenario_id:currentScenario.id,label,amount,tip,parent_id:null,pay_date:document.getElementById('cat-date').value||null});categories.push({...row,subcats:[]});}
   catch(e){toast('Eroare la salvare: '+e.message,'err');return;}
   renderExpenses();recalcAll();closeModal('mo-cat');toast('✅ Categorie adăugată');
 }
 function openEditCat(id){
   const c=categories.find(x=>String(x.id)===String(id));if(!c)return;
-  document.getElementById('ec-id').value=id;document.getElementById('ec-label').value=c.label;document.getElementById('ec-amount').value=c.amount;document.getElementById('ec-type').value=c.tip;
+  document.getElementById('ec-id').value=id;document.getElementById('ec-label').value=c.label;document.getElementById('ec-amount').value=c.amount;document.getElementById('ec-type').value=c.tip;document.getElementById('ec-date').value=c.pay_date||'';
   openModal('mo-edit-cat');
 }
 async function updateCat(){
@@ -1186,7 +1211,8 @@ async function updateCat(){
   const label=document.getElementById('ec-label').value.trim()||c.label;
   const amount=parseFloat(document.getElementById('ec-amount').value)||0;
   const tip=document.getElementById('ec-type').value;
-  try{await sb.patch(TBL_EXP,id,{label,amount,tip});c.label=label;c.amount=amount;c.tip=tip;}
+  const payDate=document.getElementById('ec-date').value||null;
+  try{await sb.patch(TBL_EXP,id,{label,amount,tip,pay_date:payDate});c.label=label;c.amount=amount;c.tip=tip;c.pay_date=payDate;}
   catch(e){toast('Eroare la actualizare: '+e.message,'err');return;}
   renderExpenses();recalcAll();closeModal('mo-edit-cat');toast('✅ Actualizat');
 }
@@ -1202,7 +1228,7 @@ async function saveSubcat(){
   const label=document.getElementById('sub-label').value.trim();if(!label)return;
   const amount=parseFloat(document.getElementById('sub-amount').value)||0;
   const cat=categories.find(c=>String(c.id)===String(parentId));if(!cat)return;
-  try{const[row]=await sb.post(TBL_EXP,{scenario_id:currentScenario.id,label,amount,tip:cat.tip,parent_id:parentId});if(!cat.subcats)cat.subcats=[];cat.subcats.push(row);}
+  try{const[row]=await sb.post(TBL_EXP,{scenario_id:currentScenario.id,label,amount,tip:cat.tip,parent_id:parentId,pay_date:document.getElementById('sub-date').value||null});if(!cat.subcats)cat.subcats=[];cat.subcats.push(row);}
   catch(e){toast('Eroare la salvare: '+e.message,'err');return;}
   renderExpenses();recalcAll();closeModal('mo-subcat');toast('✅ Subcategorie adăugată');
   openSubcatIds.add(String(parentId));renderExpenses();
@@ -1211,7 +1237,7 @@ function openEditSubcat(catId,subId){
   const cat=categories.find(c=>String(c.id)===String(catId));if(!cat)return;
   const sub=cat.subcats.find(s=>String(s.id)===String(subId));if(!sub)return;
   document.getElementById('es-id').value=subId;document.getElementById('es-parent-id').value=catId;
-  document.getElementById('es-label').value=sub.label;document.getElementById('es-amount').value=sub.amount;
+  document.getElementById('es-label').value=sub.label;document.getElementById('es-amount').value=sub.amount;document.getElementById('es-date').value=sub.pay_date||'';
   openModal('mo-edit-subcat');
 }
 async function updateSubcat(){
@@ -1220,7 +1246,8 @@ async function updateSubcat(){
   const sub=cat.subcats.find(s=>String(s.id)===String(subId));if(!sub)return;
   const label=document.getElementById('es-label').value.trim()||sub.label;
   const amount=parseFloat(document.getElementById('es-amount').value)||0;
-  try{await sb.patch(TBL_EXP,subId,{label,amount});sub.label=label;sub.amount=amount;}
+  const payDate=document.getElementById('es-date').value||null;
+  try{await sb.patch(TBL_EXP,subId,{label,amount,pay_date:payDate});sub.label=label;sub.amount=amount;sub.pay_date=payDate;}
   catch(e){toast('Eroare la actualizare: '+e.message,'err');return;}
   renderExpenses();recalcAll();closeModal('mo-edit-subcat');toast('✅ Subcategorie actualizată');
 }
@@ -1292,7 +1319,7 @@ const id=document.getElementById('mv-id').value;
   if(parentId){
     parentCat=categories.find(x=>String(x.id)===String(parentId));
     const sub=parentCat?(parentCat.subcats||[]).find(s=>String(s.id)===String(id)):null;
-    c=sub?{id:sub.id,label:sub.label,amount:sub.amount,tip:parentCat.tip,active:sub.active,subcats:[]}:null;
+    c=sub?{id:sub.id,label:sub.label,amount:sub.amount,tip:parentCat.tip,active:sub.active,pay_date:sub.pay_date,subcats:[]}:null;
   }else{
     c=categories.find(x=>String(x.id)===String(id));
   }
@@ -1327,14 +1354,14 @@ const tRows=await sb.get(TBL_EXP,`select=*&scenario_id=eq.${targetId}`);
       for(const old of tRows.filter(r=>String(r.parent_id)===String(targetCat.id)))await sb.delete(TBL_EXP,old.id);
       // dacă existau mai multe cu același nume, le elimină pe celelalte
       for(const extra of dup.slice(1))await sb.delete(TBL_EXP,extra.id);
-      await sb.patch(TBL_EXP,targetCat.id,{label:c.label,amount:c.amount,tip:c.tip,active:c.active!==false});
+      await sb.patch(TBL_EXP,targetCat.id,{label:c.label,amount:c.amount,tip:c.tip,active:c.active!==false,pay_date:c.pay_date||null});
     }else{
-      const[row]=await sb.post(TBL_EXP,{scenario_id:targetId,label:c.label,amount:c.amount,tip:c.tip,active:c.active!==false,parent_id:null});
+      const[row]=await sb.post(TBL_EXP,{scenario_id:targetId,label:c.label,amount:c.amount,tip:c.tip,active:c.active!==false,parent_id:null,pay_date:c.pay_date||null});
       targetCat=row;
     }
 
     if(subs.length){
-      await sb.post(TBL_EXP,subs.map(s=>({scenario_id:targetId,label:s.label,amount:s.amount,tip:s.tip,active:s.active!==false,parent_id:targetCat.id})));
+      await sb.post(TBL_EXP,subs.map(s=>({scenario_id:targetId,label:s.label,amount:s.amount,tip:s.tip,active:s.active!==false,parent_id:targetCat.id,pay_date:s.pay_date||null})));
     }
 
 if(!keep){
@@ -1408,10 +1435,10 @@ const onClickZone=`onclick="catTap('${c.id}')"`;
     const sortedSubs=sortSubsAsc(subs);
     const subRows=sortedSubs.map(s=>{
       const editHtml=isUnlocked?`<button class="fbtn fbtn-ghost fbtn-icon fbtn-sm row-more" onclick="openRowMenu('${c.id}','${s.id}')">⋯</button>`:'';
-      return`<div class="sub-row${(catOff||!isOn(s))?' is-off':''}" onclick="subTap('${c.id}','${s.id}')"><span class="sub-lbl">${esc(s.label)}</span><span class="sub-val rt-clickable" style="cursor:pointer;padding:4px 6px;" onclick="event.stopPropagation();openSubCalc('${c.id}','${s.id}')">${fmt(s.amount)}</span>${editHtml?`<div class="row-actions" onclick="event.stopPropagation()">${editHtml}</div>`:''}</div>`;
+      return`<div class="sub-row${(catOff||!isOn(s))?' is-off':''}" onclick="subTap('${c.id}','${s.id}')"><span class="sub-lbl">${esc(s.label)}${payTag(s.pay_date?s:c,c.tip)}</span><span class="sub-val rt-clickable" style="cursor:pointer;padding:4px 6px;" onclick="event.stopPropagation();openSubCalc('${c.id}','${s.id}')">${fmt(s.amount)}</span>${editHtml?`<div class="row-actions" onclick="event.stopPropagation()">${editHtml}</div>`:''}</div>`;
     }).join('');
     const rowActions=isUnlocked?`<div class="row-actions"><button class="fbtn fbtn-ghost fbtn-icon fbtn-sm row-more" onclick="openRowMenu('${c.id}')">⋯</button></div>`:'';
-    return`<div class="cat-item${catOff?' is-off':''}"><div class="cat-row"><div class="${zoneClass}" ${onClickZone}><span class="cat-lbl">${arrowHtml} ${esc(c.label)}</span></div><span class="cat-val rt-clickable" style="cursor:pointer;padding:4px 6px;" onclick="event.stopPropagation();openCatCalc('${c.id}')">${fmt(total)}</span>${rowActions}</div><div class="subcats${isOpen?' open':''}">${subRows}</div></div>`;
+    return`<div class="cat-item${catOff?' is-off':''}"><div class="cat-row"><div class="${zoneClass}" ${onClickZone}><span class="cat-lbl">${arrowHtml} ${esc(c.label)}${payTag(c,c.tip)}</span></div><span class="cat-val rt-clickable" style="cursor:pointer;padding:4px 6px;" onclick="event.stopPropagation();openCatCalc('${c.id}')">${fmt(total)}</span>${rowActions}</div><div class="subcats${isOpen?' open':''}">${subRows}</div></div>`;
   };
   annualEl.innerHTML=annuals.length?annuals.map(mapper).join(''):'<div class="empty-msg">Nicio cheltuială anuală.</div>';
   monthlyEl.innerHTML=monthlies.length?monthlies.map(mapper).join(''):'<div class="empty-msg">Nicio cheltuială lunară.</div>';
@@ -1634,6 +1661,7 @@ function recalcAll(){
   document.getElementById('sum-annual').textContent=fmt(annualComplete);
   document.getElementById('net-sum-monthly-exp').textContent=fmt(monthlyAvg);
   document.getElementById('net-sum-annual-hint').textContent=`anual: ${fmt(annualComplete)}`;
+  updateYearPaid();
 
 
 
@@ -1795,6 +1823,201 @@ function fmtDate(d){
   return d.toLocaleDateString('ro-RO',{year:'numeric',month:'long',day:'numeric'});
 }
 
+// ══════════════════════════════════════════════
+//  PLĂȚI CU DATĂ
+// ══════════════════════════════════════════════
+function parsePayDate(s){
+  if(!s)return null;
+  const p=String(s).slice(0,10).split('-');
+  if(p.length<3)return null;
+  const m=parseInt(p[1],10)-1,d=parseInt(p[2],10);
+  if(isNaN(m)||isNaN(d))return null;
+  return{m,d};
+}
+function lastDayOf(y,m){return new Date(y,m+1,0).getDate();}
+function addM(d,k){
+  const base=new Date(d.getFullYear(),d.getMonth()+k,1);
+  return new Date(base.getFullYear(),base.getMonth(),Math.min(d.getDate(),lastDayOf(base.getFullYear(),base.getMonth())));
+}
+function payTag(item,tip){
+  const p=parsePayDate(item.pay_date);if(!p)return'';
+  const MN=['ian','feb','mar','apr','mai','iun','iul','aug','sep','oct','noi','dec'];
+  const txt=tip==='annual'?`${p.d} ${MN[p.m]}`:`ziua ${p.d}`;
+  return` <span style="font-size:9.5px;color:var(--blue-l);font-family:'Space Mono',monospace;font-weight:400;">📅 ${txt}</span>`;
+}
+// Lista plată a cheltuielilor active (subcategoriile înlocuiesc categoria-mamă, ca în catTotal)
+function expenseLeaves(cats){
+  const out=[];
+  cats.forEach(c=>{
+    if(!isOn(c))return;
+    const subs=c.subcats||[];
+    if(subs.length){
+      subs.forEach(s=>{if(isOn(s))out.push({label:s.label,cat:c.label,amount:parseFloat(s.amount)||0,pay_date:s.pay_date||c.pay_date,tip:c.tip});});
+    }else{
+      out.push({label:c.label,cat:c.label,amount:parseFloat(c.amount)||0,pay_date:c.pay_date,tip:c.tip});
+    }
+  });
+  return out;
+}
+// Suma de plătit în intervalul [from, to). Cele fără dată se distribuie uniform (span = nr. de luni al intervalului)
+function dueBetween(leaves,from,to,span){
+  let total=0;
+  const f=new Date(from.getFullYear(),from.getMonth(),from.getDate());
+  const t=new Date(to.getFullYear(),to.getMonth(),to.getDate());
+  leaves.forEach(it=>{
+    const p=parsePayDate(it.pay_date);
+    if(!p){
+      total+=it.tip==='annual'?(it.amount/12)*span:it.amount*span;
+      return;
+    }
+    if(it.tip==='annual'){
+      for(let y=f.getFullYear();y<=t.getFullYear();y++){
+        const dt=new Date(y,p.m,Math.min(p.d,lastDayOf(y,p.m)));
+        if(dt>=f&&dt<t)total+=it.amount;
+      }
+    }else{
+      let y=f.getFullYear(),m=f.getMonth();
+      while(new Date(y,m,1)<t){
+        const dt=new Date(y,m,Math.min(p.d,lastDayOf(y,m)));
+        if(dt>=f&&dt<t)total+=it.amount;
+        m++;if(m>11){m=0;y++;}
+      }
+    }
+  });
+  return total;
+}
+// Simulare lună cu lună: venit lunar − plățile reale care cad în fiecare lună de la data de start
+function simulateGoal(leaves,monthlyIncome,existing,target,startDate){
+  const remaining=target-existing;
+  if(remaining<=0)return{date:new Date(startDate),months:0};
+  const s=new Date(startDate.getFullYear(),startDate.getMonth(),startDate.getDate());
+  let cum=0;
+  for(let k=0;k<1200;k++){
+    const from=addM(s,k),to=addM(s,k+1);
+    const net=monthlyIncome-dueBetween(leaves,from,to,1);
+    if(net>0&&cum+net>=remaining){
+      const frac=(remaining-cum)/net;
+      return{date:new Date(from.getTime()+frac*(to.getTime()-from.getTime())),months:k+frac};
+    }
+    cum+=net;
+    if(k===24&&cum<=0)return null;
+  }
+  return null;
+}
+// Lista cheltuielilor active cu nume (subcategoriile moștenesc data categoriei dacă n-au una proprie)
+function yearLeaves(cats){
+  const out=[];
+  cats.forEach(c=>{
+    if(!isOn(c))return;
+    const subs=c.subcats||[];
+    if(subs.length){
+      subs.forEach(s=>{if(isOn(s))out.push({label:s.label,cat:c.label,amount:parseFloat(s.amount)||0,pay_date:s.pay_date||c.pay_date,tip:c.tip});});
+    }else{
+      out.push({label:c.label,cat:c.label,amount:parseFloat(c.amount)||0,pay_date:c.pay_date,tip:c.tip});
+    }
+  });
+  return out;
+}
+// Datele concrete în care cade o plată în intervalul [from, to)
+function yearOccurrences(it,from,to){
+  const out=[];
+  const p=parsePayDate(it.pay_date);
+  if(!p)return out;
+  const f=new Date(from.getFullYear(),from.getMonth(),from.getDate());
+  const t=new Date(to.getFullYear(),to.getMonth(),to.getDate());
+  if(it.tip==='annual'){
+    for(let y=f.getFullYear();y<=t.getFullYear();y++){
+      const dt=new Date(y,p.m,Math.min(p.d,lastDayOf(y,p.m)));
+      if(dt>=f&&dt<t)out.push(dt);
+    }
+  }else{
+    let y=f.getFullYear(),m=f.getMonth();
+    while(new Date(y,m,1)<t){
+      const dt=new Date(y,m,Math.min(p.d,lastDayOf(y,m)));
+      if(dt>=f&&dt<t)out.push(dt);
+      m++;if(m>11){m=0;y++;}
+    }
+  }
+  return out;
+}
+function openYearDetail(mode){
+  const now=new Date();
+  const y=now.getFullYear();
+  const today=new Date(y,now.getMonth(),now.getDate());
+  const from=mode==='paid'?new Date(y,0,1):today;
+  const to=mode==='paid'?today:new Date(y+1,0,1);
+  const span=(to-from)/(1000*60*60*24*30.4375);
+  const fmtD=d=>d.toLocaleDateString('ro-RO',{day:'numeric',month:'short'});
+
+  const dated=[],undated=[];
+  yearLeaves(categories).forEach(it=>{
+    if(parsePayDate(it.pay_date)){
+      yearOccurrences(it,from,to).forEach(dt=>dated.push({label:it.label,cat:it.cat,date:dt,amount:it.amount,tip:it.tip}));
+    }else{
+      const amt=it.tip==='annual'?(it.amount/12)*span:it.amount*span;
+      if(amt>0.005)undated.push({label:it.label,cat:it.cat,amount:amt,full:it.amount,tip:it.tip});
+    }
+  });
+  dated.sort((a,b)=>(a.date-b.date)||(a.cat<b.cat?-1:a.cat>b.cat?1:0));
+
+  const total=dated.reduce((s,x)=>s+x.amount,0)+undated.reduce((s,x)=>s+x.amount,0);
+  const title=document.getElementById('calc-detail-title');
+  const body=document.getElementById('calc-detail-body');
+  title.innerHTML=`<div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${mode==='paid'?'✅ Plătit deja în ':'📅 Rămas de plătit în '}${y}</div>`;
+
+  let html='';
+  html+=`<div class="calc-step"><div class="calc-step-lbl">Interval</div><div class="calc-step-formula">${fmtDate(from)} → ${fmtDate(new Date(to.getTime()-86400000))}${mode==='paid'?'<br>Plățile lunare cu dată se consideră făcute în fiecare lună.':'<br>Plățile din ziua de azi se numără aici.'}</div></div>`;
+
+  html+=`<div class="calc-step"><div class="calc-step-lbl">Cu dată (${dated.length})</div>`;
+  if(dated.length){
+    let curKey='';
+    html+=dated.map(x=>{
+      const key=x.date.getFullYear()+'-'+x.date.getMonth();
+      let head='';
+      if(key!==curKey){
+        curKey=key;
+        const monthTotal=dated.filter(z=>(z.date.getFullYear()+'-'+z.date.getMonth())===key).reduce((s,z)=>s+z.amount,0);
+        const mName=x.date.toLocaleDateString('ro-RO',{month:'long',year:'numeric'});
+        head=`<div style="display:flex;justify-content:space-between;gap:8px;margin-top:10px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.09);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--gold);"><span>${mName}</span><span>${fmt(monthTotal)}</span></div>`;
+      }
+      return head+`<div class="calc-step-formula" style="display:flex;justify-content:space-between;gap:8px;padding:3px 0;line-height:1.4;font-size:11.5px;"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><span style="color:var(--blue-l);display:inline-block;min-width:18px;">${x.date.getDate()}</span> · ${esc(x.label)}</span><span class="num" style="white-space:nowrap;">${fmt(x.amount)}</span></div>`;
+    }).join('');
+  }else{
+    html+=`<div class="calc-step-formula" style="color:var(--dim);">Nicio plată cu dată în acest interval.</div>`;
+  }
+  html+=`</div>`;
+
+  html+=`<div class="calc-step"><div class="calc-step-lbl">Fără dată — distribuite uniform (${undated.length})</div>`;
+  if(undated.length){
+    html+=undated.map(x=>{
+      const how=x.tip==='annual'
+        ?`${fmt(x.full)} ÷ 12 × ${span.toFixed(1)} luni`
+        :`${fmt(x.full)} × ${span.toFixed(1)} luni`;
+      return`<div class="calc-step-formula" style="display:flex;justify-content:space-between;gap:8px;padding:3px 0;line-height:1.4;font-size:11.5px;"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(x.label)} <span style="color:var(--dim);font-size:10px;">· ${how}</span></span><span class="num" style="white-space:nowrap;">${fmt(x.amount)}</span></div>`;
+    }).join('');
+  }else{
+    html+=`<div class="calc-step-formula" style="color:var(--dim);">Toate cheltuielile au dată.</div>`;
+  }
+  html+=`</div>`;
+
+  html+=`<div class="calc-final"><div class="calc-final-lbl">${mode==='paid'?'Total plătit':'Total rămas de plătit'}</div><div class="calc-final-val">${fmt(total)}</div></div>`;
+  body.innerHTML=html;
+  openModal('mo-calc-detail');
+}
+function updateYearPaid(){
+  const now=new Date();
+  const y=now.getFullYear();
+  const today=new Date(y,now.getMonth(),now.getDate());
+  const start=new Date(y,0,1),end=new Date(y+1,0,1);
+  const MS=1000*60*60*24*30.4375;
+  const leaves=expenseLeaves(categories);
+  const paid=dueBetween(leaves,start,today,(today-start)/MS);
+  const left=dueBetween(leaves,today,end,(end-today)/MS);
+  const lbl=document.getElementById('year-left-lbl');if(lbl)lbl.textContent=`Rămas de plătit în ${y}`;
+  const l=document.getElementById('year-left');if(l)l.textContent=fmt(left);
+  const p=document.getElementById('year-paid');if(p)p.textContent=fmt(paid);
+}
+
 // ── Calculează motorul de venit/cheltuieli pentru orice scenariu (folosit pentru lanțul de taburi) ──
 async function fetchScenarioCalcData(scenarioId){
   const w=await sb.get(TBL_WALLET,`select=*&scenario_id=eq.${scenarioId}`);
@@ -1826,6 +2049,8 @@ function computeRemainMonthlyFor(data){
   const monthlyIncomeTfr=monthlyIncomeNoTfr+salTfrNetMonthly;
 
   return{
+    incomeTfr:monthlyIncomeTfr,
+    incomeNoTfr:monthlyIncomeNoTfr,
     remainMonthlyTfr:monthlyIncomeTfr-monthlyAvg,
     remainMonthlyNoTfr:monthlyIncomeNoTfr-monthlyAvg,
     walletTotal:w.reduce((s,x)=>s+(parseFloat(x.amount)||0),0),
@@ -1851,10 +2076,7 @@ async function computeScenarioGoalDate(scenarioId,variant,visited){
   const remaining=(parseFloat(g.target_amount)||0)-existing;
   if(remaining<=0)return new Date();
 
-  const monthlyRemain=variant==='no_tfr'?calc.remainMonthlyNoTfr:calc.remainMonthlyTfr;
-  if(monthlyRemain<=0)return null;
-
-  const months=remaining/monthlyRemain;
+    const income=variant==='no_tfr'?calc.incomeNoTfr:calc.incomeTfr;
 
   let startDate;
   if(g.start_mode==='fixed'&&g.start_date){
@@ -1866,7 +2088,8 @@ async function computeScenarioGoalDate(scenarioId,variant,visited){
     startDate=new Date();
   }
 
-  return addMonthsToDate(startDate,months);
+  const sim=simulateGoal(expenseLeaves(data.categories),income,existing,parseFloat(g.target_amount)||0,startDate);
+  return sim?sim.date:null;
 }
 
 let goalCalcToken=0;
@@ -1936,18 +2159,19 @@ async function recalcGoal(){
     startDate,startDescription,monthlyTfr,monthlyNoTfr
   };
 
-  function block(label,monthlyRemain,variantKey){
-    if(monthlyRemain<=0){
-      return`<div class="calc-step"><div class="calc-step-lbl">${label}</div><div class="calc-step-formula" style="color:var(--red);">Nu se poate atinge — rămas lunar ≤ 0</div></div>`;
+    function block(label,monthlyRemain,variantKey){
+    const income=variantKey==='tfr'?d.monthlyIncomeTfr:d.monthlyIncomeNoTfr;
+    const sim=simulateGoal(expenseLeaves(categories),income||0,existing,target,startDate);
+    goalCalcDetail['sim_'+variantKey]={sim,income:income||0};
+    if(!sim){
+      return`<div class="calc-step"><div class="calc-step-lbl">${label}</div><div class="calc-step-formula" style="color:var(--red);">Nu se poate atinge — veniturile nu acoperă cheltuielile</div></div>`;
     }
-    const months=remaining/monthlyRemain;
-    const my=monthsToYearsMonths(months);
-    const targetDate=addMonthsToDate(startDate,months);
+    const my=monthsToYearsMonths(sim.months);
     return`<div class="calc-step goal-result-card" onclick="openGoalDetail('${variantKey}')">
       <div class="calc-step-lbl">${label}</div>
-      <div class="calc-step-formula">${n(remaining)} ÷ ${n(monthlyRemain)} = <span class="num">${months.toFixed(1)} luni</span></div>
-      <div class="calc-step-formula">≈ ${my.y} ani și ${my.m} luni</div>
-      <div class="calc-step-formula">📅 Estimat: <span class="num">${fmtDate(targetDate)}</span></div>
+      <div class="calc-step-formula">${n(remaining)} de strâns · venit ${n(income)}/lună − plățile reale la datele lor</div>
+      <div class="calc-step-formula">≈ <span class="num">${sim.months.toFixed(1)} luni</span> (${my.y} ani și ${my.m} luni)</div>
+      <div class="calc-step-formula">📅 Estimat: <span class="num">${fmtDate(sim.date)}</span></div>
       <div class="goal-result-hint">Atinge pentru detalii →</div>
     </div>`;
   }
@@ -1958,39 +2182,98 @@ async function recalcGoal(){
   if(myToken===goalCalcToken)resEl.innerHTML=html;
 }
 
+// Simulare detaliată, fereastră cu fereastră (aceeași logică ca simulateGoal), pentru afișare
+function goalTimeline(income,existing,target,startDate,maxWin){
+  const leaves=yearLeaves(categories);
+  const s=new Date(startDate.getFullYear(),startDate.getMonth(),startDate.getDate());
+  const remaining=target-existing;
+  const rows=[];
+  let cum=0;
+  for(let k=0;k<maxWin;k++){
+    const from=addM(s,k),to=addM(s,k+1);
+    const items=[];
+    leaves.forEach(it=>{
+      if(parsePayDate(it.pay_date)){
+        yearOccurrences(it,from,to).forEach(dt=>items.push({label:it.label,amount:it.amount,date:dt}));
+      }else{
+        const amt=it.tip==='annual'?it.amount/12:it.amount;
+        if(amt>0.005)items.push({label:it.label,amount:amt,date:null});
+      }
+    });
+    items.sort((a,b)=>{
+      if(a.date&&b.date)return a.date-b.date;
+      if(a.date)return -1;
+      if(b.date)return 1;
+      return 0;
+    });
+    const due=items.reduce((t,x)=>t+x.amount,0);
+    const net=income-due;
+    const reached=net>0&&cum+net>=remaining;
+    rows.push({from,to,items,due,net,cumBefore:cum,cum:cum+net,reached,remaining});
+    if(reached)break;
+    cum+=net;
+  }
+  return rows;
+}
+
 function openGoalDetail(variant){
   const d=goalCalcDetail;
   if(!d||!d.ready)return;
   const isTfr=variant==='tfr';
-  const monthlyRemain=isTfr?d.monthlyTfr:d.monthlyNoTfr;
+  const r=d['sim_'+variant];
+  const income=r?r.income:0;
+  const sim=r?r.sim:null;
 
   document.getElementById('goal-detail-title').textContent=isTfr?'🎯 Obiectiv — Cu TFR':'🎯 Obiectiv — Fără TFR';
   const body=document.getElementById('goal-detail-body');
+
+  const leaves=expenseLeaves(categories);
+  const first12=dueBetween(leaves,d.startDate,addM(d.startDate,12),12);
 
   let steps=[
     {lbl:'1. Sumă obiectiv',f:`${n(d.target)}`},
     {lbl:'2. Bani existenți ('+d.existingSourceLabel+')',f:`${n(d.existing)}`},
     {lbl:'3. Rămas de strâns',f:`${n(d.target)} − ${n(d.existing)} = ${n(d.remaining)}`},
     {lbl:'4. Data de start folosită',f:d.startDescription},
-    {lbl:'5. Rămas lunar disponibil ('+(isTfr?'Cu TFR':'Fără TFR')+')',f:`${n(monthlyRemain)}`}
+    {lbl:'5. Venit lunar ('+(isTfr?'Cu TFR':'Fără TFR')+')',f:`${n(income)}`},
+    {lbl:'6. Cheltuieli reale în primele 12 luni de la start',f:`${n(first12)} — doar plățile cu dată care cad după start; cele fără dată sunt distribuite uniform`}
   ];
 
-  if(monthlyRemain<=0){
-    steps.push({lbl:'6. Rezultat',f:`<span style="color:var(--red);">Nu se poate atinge — rămas lunar ≤ 0</span>`});
-    body.innerHTML=steps.map(s=>`<div class="calc-step"><div class="calc-step-lbl">${s.lbl}</div><div class="calc-step-formula">${s.f}</div></div>`).join('');
-    openModal('mo-goal-detail');
-    return;
+  if(!sim){
+    steps.push({lbl:'7. Rezultat',f:`<span style="color:var(--red);">Nu se poate atinge — veniturile nu acoperă cheltuielile</span>`});
+  }else{
+    const my=monthsToYearsMonths(sim.months);
+    steps.push({lbl:'7. Număr de luni necesare',f:`Simulare lună cu lună: <span class="num">${sim.months.toFixed(1)} luni</span> (≈ ${my.y} ani și ${my.m} luni)`});
+    steps.push({lbl:'8. Data estimată',f:`${fmtDate(d.startDate)} → <span class="num">${fmtDate(sim.date)}</span>`});
   }
 
-  const months=d.remaining/monthlyRemain;
-  const my=monthsToYearsMonths(months);
-  const targetDate=addMonthsToDate(d.startDate,months);
+  // Ce se calculează și ce nu
+  const all=yearLeaves(categories);
+  const datedN=all.filter(x=>parsePayDate(x.pay_date)).length;
+  const undated=all.filter(x=>!parsePayDate(x.pay_date));
+  const undatedMonthly=undated.reduce((t,x)=>t+(x.tip==='annual'?x.amount/12:x.amount),0);
+  steps.push({lbl:'✅ Se calculează pe dată',f:`${datedN} cheltuieli cu dată — se scad exact în ziua și luna lor, o singură dată în fereastra în care cad.`});
+  steps.push({lbl:'➗ Se calculează uniform (fără dată)',f:undated.length
+    ?`${n(undatedMonthly)} / lună în total, scăzută în fiecare lună:<br>`+undated.map(x=>`• ${esc(x.label)}: ${x.tip==='annual'?fmt(x.amount)+' ÷ 12 = '+fmt(x.amount/12):fmt(x.amount)}`).join('<br>')
+    :'Nimic — toate cheltuielile au dată.'});
+  steps.push({lbl:'🚫 NU se calculează',f:'• Cheltuielile dezactivate (🚫)<br>• Bonurile de masă (nu intră în venit)<br>• Plățile dinaintea datei de start<br>• Creșterea prețurilor sau a salariului în timp'});
 
-  steps.push({lbl:'6. Număr de luni necesare',f:`${n(d.remaining)} ÷ ${n(monthlyRemain)} = <span class="num">${months.toFixed(1)} luni</span> (≈ ${my.y} ani și ${my.m} luni)`});
-  steps.push({lbl:'7. Data estimată',f:`${fmtDate(d.startDate)} + ${Math.ceil(months)} luni = <span class="num">${fmtDate(targetDate)}</span>`});
+  // Lună cu lună
+  const maxWin=sim?Math.ceil(sim.months)+1:24;
+  const rows=goalTimeline(income,d.existing,d.target,d.startDate,maxWin);
+  const fS=x=>x.toLocaleDateString('ro-RO',{day:'numeric',month:'short'});
+  const fY=x=>x.toLocaleDateString('ro-RO',{day:'numeric',month:'short',year:'2-digit'});
+  let tl=`<div class="calc-step"><div class="calc-step-lbl">Lună cu lună (apasă pe o lună pentru plăți)</div>`;
+  tl+=rows.map((w,i)=>{
+    const itemsHtml=w.items.length?w.items.map(x=>`<div style="display:flex;justify-content:space-between;gap:8px;padding:2px 0;font-size:11px;"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${x.date?`<span style="color:var(--blue-l);display:inline-block;min-width:38px;">${fS(x.date)}</span>`:`<span style="color:var(--dim);display:inline-block;min-width:38px;">fără</span>`} ${esc(x.label)}</span><span style="white-space:nowrap;">${fmt(x.amount)}</span></div>`).join(''):'<div style="color:var(--dim);font-size:11px;">Nicio plată.</div>';
+    const reachedTxt=w.reached?`<div style="font-size:10.5px;color:var(--gold);margin-top:4px;">🎯 Aici se atinge suma: lipsesc ${fmt(w.remaining-w.cumBefore)} din cei ${fmt(w.net)} ai lunii.</div>`:'';
+    return`<details style="border-bottom:1px solid rgba(255,255,255,0.045);padding:6px 0;"><summary style="cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:8px;font-size:11.5px;"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${i+1}. ${fY(w.from)} → ${fY(w.to)}${w.reached?' 🎯':''}</span><span style="white-space:nowrap;color:${w.net>=0?'var(--green)':'var(--red)'};">${w.net>=0?'+':'−'}${fmt(Math.abs(w.net))}</span></summary><div style="padding:6px 0 2px 10px;"><div style="font-size:10.5px;color:var(--dim);margin-bottom:4px;">Venit ${fmt(income)} − plăți ${fmt(w.due)} = ${fmt(w.net)} · strâns total ${fmt(w.cum)}</div>${itemsHtml}${reachedTxt}</div></details>`;
+  }).join('');
+  tl+='</div>';
 
   body.innerHTML=steps.map(s=>`<div class="calc-step"><div class="calc-step-lbl">${s.lbl}</div><div class="calc-step-formula">${s.f}</div></div>`).join('')
-    +`<div class="calc-final"><div class="calc-final-lbl">Data estimată finală</div><div class="calc-final-val">${fmtDate(targetDate)}</div></div>`;
+    +tl
+    +(sim?`<div class="calc-final"><div class="calc-final-lbl">Data estimată finală</div><div class="calc-final-val">${fmtDate(sim.date)}</div></div>`:'');
 
   openModal('mo-goal-detail');
 }
@@ -2026,6 +2309,7 @@ create table if not exists sim_expenses(
   amount numeric default 0,
   tip text default 'monthly',
   active boolean default true,
+  pay_date date,
   parent_id uuid references sim_expenses(id) on delete cascade,
   created_at timestamptz not null default now()
 );
